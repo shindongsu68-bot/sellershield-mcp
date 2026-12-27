@@ -1,0 +1,23 @@
+{
+  "name": "sellershield",
+  "version": "0.1.0",
+  "description": "Pre-listing check for Korean sellers: trademark/IP, KC certification, imported food and customs risks as PASS/WARN/BLOCK.",
+  "settings": [
+    {
+      "name": "SellerShield API Key",
+      "description": "SellerShield pro plan API key (starts with ssk_). Issued at https://sellershield-kr.vercel.app/mcp-connect",
+      "envVar": "SELLERSHIELD_API_KEY",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "sellershield": {
+      "url": "https://sellershield-kr.vercel.app/mcp",
+      "type": "http",
+      "headers": {
+        "Authorization": "Bearer ${SELLERSHIELD_API_KEY}"
+      },
+      "timeout": 30000
+    }
+  }
+}
